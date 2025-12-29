@@ -1,0 +1,33 @@
+{
+  "generationParameters": {
+    "generationDate": "Mon Dec 29 2025 11:26:33 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://mtsapserver6a.themdlabs.com:8000/sap/opu/odata/sap/Z301605_STUDENT_SRV",
+    "appName": "s4hana",
+    "appTitle": "S4 Hana",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "s4hana",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.114.9",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.20.0",
+    "template": "List Report Page V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Z301605_STUDENTSet"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "ToCourse"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

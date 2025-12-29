@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="Z301605_STUDENT_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Z301605_STUDENT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="StdId"/>
+                </Key>
+                <Property Name="StdId" Type="Edm.Byte" Nullable="false" sap:unicode="false" sap:label="Student_ID" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StdMail" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StdName" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Student_Name" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StdPhone" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Char" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StdAddress" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Student_Address" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ToCourse" Relationship="Z301605_STUDENT_SRV.STD_TO_COURSE" FromRole="FromRole_STD_TO_COURSE" ToRole="ToRole_STD_TO_COURSE"/>
+            </EntityType>
+            <EntityType Name="Z301605_COURSE" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CourseId"/>
+                    <PropertyRef Name="StdId"/>
+                </Key>
+                <Property Name="CourseId" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Number" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StdId" Type="Edm.Byte" Nullable="false" sap:unicode="false" sap:label="Student_ID" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CourseName" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="30 Characters" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CourseDesc" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Logical System" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="STD_TO_COURSE" sap:content-version="1">
+                <End Type="Z301605_STUDENT_SRV.Z301605_STUDENT" Multiplicity="1" Role="FromRole_STD_TO_COURSE"/>
+                <End Type="Z301605_STUDENT_SRV.Z301605_COURSE" Multiplicity="*" Role="ToRole_STD_TO_COURSE"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_STD_TO_COURSE">
+                        <PropertyRef Name="StdId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_STD_TO_COURSE">
+                        <PropertyRef Name="StdId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="Z301605_STUDENT_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="Z301605_STUDENTSet" EntityType="Z301605_STUDENT_SRV.Z301605_STUDENT" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="Z301605_COURSESet" EntityType="Z301605_STUDENT_SRV.Z301605_COURSE" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="STD_TO_COURSESet" Association="Z301605_STUDENT_SRV.STD_TO_COURSE" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z301605_STUDENTSet" Role="FromRole_STD_TO_COURSE"/>
+                    <End EntitySet="Z301605_COURSESet" Role="ToRole_STD_TO_COURSE"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="http://mtsapserver6a.themdlabs.com:8000/sap/opu/odata/sap/Z301605_STUDENT_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://mtsapserver6a.themdlabs.com:8000/sap/opu/odata/sap/Z301605_STUDENT_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
